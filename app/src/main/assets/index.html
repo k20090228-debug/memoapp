@@ -21,14 +21,14 @@ h1{font-size:34px;margin:48px 0 8px}
 #top{display:flex;justify-content:space-between;align-items:center;padding:44px 8px 4px;height:92px}
 .ic{border:0;background:none;color:var(--ac);font-size:17px;padding:8px;display:flex;align-items:center}
 #d{text-align:center;color:var(--sub);font-size:12px;margin:4px 0}
-#ed{flex:1;width:100%;border:0;outline:0;resize:none;background:var(--bg);color:var(--tx);font:17px/1.4 inherit;padding:8px 20px;caret-color:var(--ac)}
+#ed{flex:1;width:100%;border:0;outline:0;resize:none;background:var(--bg);color:var(--tx);font-family:inherit;font-size:var(--fs,17px);line-height:1.4;padding:8px 20px;caret-color:var(--ac)}
 .emp{text-align:center;color:var(--sub);margin-top:40px}
 </style></head><body>
 <div class="v on" id="L"><div id="list"><h1>メモ</h1><input id="q" placeholder="検索" type="search"><div id="items"></div></div>
 <div id="bar"><span id="n"></span></div>
 <button id="new" aria-label="新規"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>
 <div class="v" id="E"><div id="top"><button class="ic" id="bk"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>メモ</button>
-<button class="ic" id="del"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>
+<span style="flex:1"></span><button class="ic" id="fs" style="font-weight:700">Aa</button><button class="ic" id="del"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>
 <div id="d"></div><textarea id="ed"></textarea></div>
 <script>
 const $=i=>document.getElementById(i);let N=[],cur=null;
@@ -55,5 +55,7 @@ $("items").onclick=e=>{const x=e.target.closest(".it");if(x)open(x.dataset.id)};
 $("ed").oninput=e=>{cur.t=e.target.value;cur.u=Date.now();save()};
 $("bk").onclick=back;
 $("del").onclick=()=>{if(cur){N=N.filter(n=>n!=cur);cur=null;save();render();$("E").classList.remove("on");$("L").classList.add("on")}};
+const FS=[14,17,20,24,30];let fi=+(localStorage.f||1);const setF=()=>document.documentElement.style.setProperty("--fs",FS[fi]+"px");setF();
+$("fs").onclick=()=>{fi=(fi+1)%FS.length;try{localStorage.f=fi}catch(e){}setF()};
 $("q").oninput=render;render();
 </script></body></html>
